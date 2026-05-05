@@ -1,12 +1,4 @@
 
-
-"""
-SWA Final Project - Design Patterns Implementation
-Three design patterns: Singleton, Observer, Factory
-Program: Notification Management System
-"""
-
-
 # Pattern 1: Singleton
 class NotificationConfig:
     _instance = None
@@ -130,15 +122,15 @@ def run_demo():
     print("  Notification Management System — Design Patterns Demo")
     print("=" * 60)
 
-    # --- Singleton ---
+ 
     print("\n[1] SINGLETON — NotificationConfig")
     cfg1 = NotificationConfig()
     cfg2 = NotificationConfig()
     cfg1.update(debug_mode=True, app_name="NotifyPro")
-    print(f"  cfg1 is cfg2: {cfg1 is cfg2}")   # True
-    print(f"  {cfg2}")                          # reflects cfg1 changes
+    print(f"  cfg1 is cfg2: {cfg1 is cfg2}")  
+    print(f"  {cfg2}")                         
 
-    # --- Factory ---
+    
     print("\n[2] FACTORY — Creating notifications")
     notifications = [
         NotificationFactory.create("email", "alice@example.com", "Your order shipped!"),
@@ -148,7 +140,7 @@ def run_demo():
     for n in notifications:
         print(f"  {n.send()}")
 
-    # --- Observer ---
+
     print("\n[3] OBSERVER — Event broadcasting")
     manager = EventManager()
     email_obs = EmailObserver()
