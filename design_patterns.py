@@ -1,19 +1,14 @@
+
+
 """
 SWA Final Project - Design Patterns Implementation
 Three design patterns: Singleton, Observer, Factory
 Program: Notification Management System
 """
 
-# ============================================================
-# PATTERN 1: SINGLETON
-# Ensures only one instance of NotificationConfig exists
-# ============================================================
 
+# Pattern 1: Singleton
 class NotificationConfig:
-    """
-    Singleton - Global configuration for the notification system.
-    Guarantees a single shared config instance across the entire app.
-    """
     _instance = None
 
     def __new__(cls):
@@ -33,16 +28,9 @@ class NotificationConfig:
                 f"max_retries={self.max_retries}, debug={self.debug_mode})")
 
 
-# ============================================================
-# PATTERN 2: OBSERVER
-# Notifies subscribed listeners whenever an event fires
-# ============================================================
 
+# Pattern 2: Observer
 class EventManager:
-    """
-    Observer - Manages event subscriptions and broadcasts.
-    Publishers fire events; subscribers react without tight coupling.
-    """
     def __init__(self):
         self._listeners: dict[str, list] = {}
 
@@ -84,13 +72,10 @@ class LogObserver(Observer):
         print(f"  [LogObserver]   {entry}")
 
 
-# ============================================================
-# PATTERN 3: FACTORY METHOD
-# Creates Notification objects without exposing creation logic
-# ============================================================
+
+# Pattern 3: Factory Method
 
 class Notification:
-    """Base notification product."""
     def __init__(self, recipient: str, message: str):
         self.recipient = recipient
         self.message = message
@@ -118,11 +103,7 @@ class PushNotification(Notification):
 
 
 class NotificationFactory:
-    """
-    Factory - Creates the correct Notification subclass based on channel.
-    Decouples object creation from usage; adding new channels requires
-    no changes to client code.
-    """
+   
     _registry = {
         "email": EmailNotification,
         "sms":   SMSNotification,
@@ -143,9 +124,6 @@ class NotificationFactory:
         cls._registry[name] = klass
 
 
-# ============================================================
-# DEMO
-# ============================================================
 
 def run_demo():
     print("=" * 60)
